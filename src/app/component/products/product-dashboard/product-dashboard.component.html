@@ -1,1 +1,146 @@
-<p>product-dashboard works!</p>
+
+<div class="container-fluid product-container">
+
+  <!-- Page Heading -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title">Our Products</h2>
+      <p class="text-muted">Explore our latest products</p>
+    </div>
+
+    <span class="product-count">
+      {{ products.length }} Products
+    </span>
+  </div>
+
+  <!-- Product Cards -->
+  <div class="row" *ngIf="products.length > 0">
+
+    <div
+      class="col-xl-3 col-lg-4 col-md-6 mb-4"
+      *ngFor="let product of products">
+
+      <div class="card product-card h-100">
+
+        <!-- Product Image -->
+        <div class="product-img-wrapper">
+
+          <img
+            [src]="product.images?.[0] || 'assets/no-image.png'"
+            [alt]="product.title"
+            class="card-img-top product-img">
+
+          <span class="category-badge">
+            {{ product.subcategory }}
+          </span>
+
+        </div>
+
+        <!-- Product Details -->
+        <div class="card-body d-flex flex-column">
+
+          <small class="text-muted">
+            {{ product.category }}
+          </small>
+
+          <h5 class="product-title">
+            {{ product.title }}
+          </h5>
+
+          <!-- Description -->
+          <p class="product-description">
+            {{ product.product_description?.[0] }}
+          </p>
+
+          <!-- Rating -->
+          <div class="rating mb-2" *ngIf="product.rating > 0">
+            <span class="star">★</span>
+            <strong>{{ product.rating }}</strong>
+            <small class="text-muted">
+              ({{ product.reviews_count }} reviews)
+            </small>
+          </div>
+
+          <!-- Price -->
+          <div class="mt-auto">
+
+            <h4 class="product-price">
+              {{ product.total_price }}
+            </h4>
+
+            <!-- Buttons -->
+            <div class="d-flex mt-3">
+
+              <button class="btn btn-primary btn-sm flex-fill mr-2">
+                Add to Cart
+              </button>
+
+              <button class="btn btn-outline-dark btn-sm flex-fill">
+                View Details
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Initial Loading -->
+  <div class="text-center py-5"
+       *ngIf="loading && products.length === 0">
+
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Loading products...</p>
+
+  </div>
+
+  <!-- Loading More Products -->
+  <div class="text-center py-4"
+       *ngIf="loading && products.length > 0">
+
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Loading more products...</p>
+
+  </div>
+
+  <!-- Error -->
+  <div class="text-center py-4" *ngIf="errorMessage">
+
+    <p class="text-danger">{{ errorMessage }}</p>
+
+    <button
+      class="btn btn-outline-primary"
+      (click)="retryLoading()">
+
+      Try Again
+
+    </button>
+
+  </div>
+
+  <!-- No Products -->
+  <div
+    class="text-center py-5"
+    *ngIf="!loading && products.length === 0 && !errorMessage">
+
+    <h4>No products found!</h4>
+
+  </div>
+
+  <!-- All Products Loaded -->
+  <div
+    class="text-center py-4"
+    *ngIf="!loading && !hasNextPage && products.length > 0">
+
+    <p class="text-muted">
+      You have viewed all products!
+    </p>
+
+  </div>
+
+</div>

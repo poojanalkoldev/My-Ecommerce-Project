@@ -4,6 +4,8 @@ import { ProductDetailsComponent } from './product-details/product-details.compo
 import { ProductCardComponent } from './product-card/product-card.component';
 import { ProductDashboardComponent } from './product-dashboard/product-dashboard.component';
 import { ProductFormComponent } from './product-form/product-form.component';
+import { ProductRoutingModule } from './product-routing.module';
+import { HttpClientModule } from '@angular/common/http';
 
 
 
@@ -15,7 +17,12 @@ import { ProductFormComponent } from './product-form/product-form.component';
     ProductDashboardComponent,
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    ProductRoutingModule,
+    HttpClientModule
+  ],
+  exports: [
+    ProductRoutingModule
   ]
 })
 export class ProductsModule { }

@@ -6,6 +6,8 @@ const routes: Routes = [
  
   {
      path : "",
+     redirectTo:'',
+     pathMatch:'full',
     component : HomeComponent  
   },
   {
@@ -16,14 +18,14 @@ const routes: Routes = [
      path : "products", //http://localhost:4200/products
     loadChildren : () => import("./component/products/products.module").then(m => m.ProductsModule)
   },
-  {
-    //  path : "users", //http://localhost:4200/users
-    // loadChildren : () => import("./users/users.module").then(m => m.UsersModule)
-  },
-  {
-    //  path : "fairs", //http://localhost:4200/fairs
-    // loadChildren : () => import("./fairs/fairs.module").then(m => m.FairsModule)
-  },
+  // {
+  //   //  path : "users", //http://localhost:4200/users
+  //   // loadChildren : () => import("./users/users.module").then(m => m.UsersModule)
+  // },
+  // {
+  //   //  path : "fairs", //http://localhost:4200/fairs
+  //   // loadChildren : () => import("./fairs/fairs.module").then(m => m.FairsModule)
+  // },
 ];
 
 
